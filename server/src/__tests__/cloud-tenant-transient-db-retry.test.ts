@@ -12,6 +12,12 @@ function driverConnectionError(code: string): Error {
 }
 
 describe("isTransientDbConnectionError", () => {
+  it("retries when every connection slot is taken, because the statement never ran", () => {
+    const refused = Object.assign(new Error("(EMAXCONNSESSION) max clients reached in session mode"), { code: "XX000" });
+    expect(isTransientDbConnectionError(new Error("Failed query", { cause: refused }))).toBe(true);
+    expect(isTransientDbConnectionError(driverConnectionError("53300"))).toBe(true);
+  });
+
   it("detects a transient connection code anywhere on the cause chain", () => {
     expect(isTransientDbConnectionError(driverConnectionError("CONNECT_TIMEOUT"))).toBe(true);
     expect(isTransientDbConnectionError(driverConnectionError("CONNECTION_CLOSED"))).toBe(true);

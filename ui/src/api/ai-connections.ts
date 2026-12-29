@@ -15,3 +15,10 @@ export const aiConnectionsApi = {
   setDefault: (companyId: string, grantId: string) => api.put(`/companies/${companyId}/ai-connections/default`, { grantId }),
   loginResult: (companyId: string, sessionId: string) => api.get<{ connectionId: string; grantId: string }>(`/companies/${companyId}/ai-connections/login/${encodeURIComponent(sessionId)}`),
 };
+
+/** The company's main and backup AI keys. */
+export const aiKeysApi = {
+  get: (companyId: string) => api.get<import("@paperclipai/shared").CompanyAiKeys>(`/companies/${companyId}/ai-keys`),
+  save: (companyId: string, input: import("@paperclipai/shared").CompanyAiKeysUpdate) => api.put<import("@paperclipai/shared").CompanyAiKeys>(`/companies/${companyId}/ai-keys`, input),
+  retryMain: (companyId: string) => api.post<import("@paperclipai/shared").CompanyAiKeys>(`/companies/${companyId}/ai-keys/retry-main`, {}),
+};

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { OrqadSiteLink } from "./OrqadSiteLink";
 import { OrqadMark } from "./OrqadMark";
 import { useQuery } from "@tanstack/react-query";
-import { Inbox, Boxes, CircleCheck, Compass, Folder, History, LayoutDashboard, MessageCircle, MoreHorizontal, Network, Plus, Repeat, Search, Settings, SquarePen, Target, Unplug, UsersRound, type LucideIcon } from "lucide-react";
+import { Inbox, Boxes, BookOpen, Briefcase, CircleCheck, Compass, Folder, History, KeyRound, LayoutDashboard, MessageCircle, Network, Package, Plus, Repeat, Search, Settings, SquarePen, Target, Unplug, UsersRound, type LucideIcon } from "lucide-react";
 import type { Agent, IssueSummary, Project } from "@paperclipai/shared";
 import { useLiveRunCount } from "@/hooks/useLiveRunCount";
 import { useCoordinatorAttentionCount } from "@/hooks/useCoordinatorAttentionCount";
@@ -13,10 +13,9 @@ import { useRecentTasks } from "@/hooks/useRecentTasks";
 import { useRecentTaskOpenWarmup } from "@/hooks/useRecentTaskOpenWarmup";
 import { projectPinKey, usePinnedNavigation } from "@/hooks/usePinnedNavigation";
 import { useDialogActions } from "@/context/DialogContext";
-import { useSidebar } from "@/context/SidebarContext";
 import { queryKeys } from "@/lib/queryKeys";
 import type { RecentTaskEntry } from "@/lib/recent-tasks";
-import { Link, useLocation } from "@/lib/router";
+import { useLocation } from "@/lib/router";
 import { agentRouteRef, projectRouteRef } from "@/lib/utils";
 import { SidebarCompanyMenu } from "./SidebarCompanyMenu";
 import { SidebarNavItem } from "./SidebarNavItem";
@@ -24,7 +23,7 @@ import { RecentTaskNavItem, recentTaskPathRef } from "./RecentTaskNavItem";
 import { SidebarSection } from "./SidebarSection";
 import { TruncatedTextMarqueeProvider } from "./TruncatedText";
 import { useScrollbarWhileScrolling } from "./side-panel/use-scrollbar-while-scrolling";
-import { Flyout, FlyoutContent, FlyoutTrigger, FlyoutAppearanceProvider } from "./ui/flyout";
+import { FlyoutAppearanceProvider } from "./ui/flyout";
 import { Button } from "./ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { StatusIcon } from "./StatusIcon";
@@ -42,18 +41,42 @@ const NO_RECENT_TASKS: never[] = [];
 const TASK_PIN_ID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const taskPinKey = (companyId: string, id: string) => `task:${companyId}:${id}`;
 
+/** Every page the sidebar links to, grouped the way it shows them. Also resolves older pins. */
+const WORK_PAGES = [
+  { label: "Goals", to: "/goals", icon: Target },
+  { label: "Routines", to: "/routines", icon: Repeat },
+  { label: "Artifacts", to: "/artifacts", icon: Package },
+] as const;
+const TEAM_PAGES = [
+  { label: "All agents", to: "/agents/all", icon: UsersRound },
+  { label: "Org chart", to: "/org", icon: Network },
+  { label: "Ready-made teams", to: "/teams-catalog", icon: Briefcase },
+  { label: "Skills", to: "/skills", icon: BookOpen },
+] as const;
+const MANAGE_PAGES = [
+  { label: "AI keys", to: "/ai-keys", icon: KeyRound },
+  { label: "Plugins", to: "/apps", icon: Unplug },
+  { label: "Activity log", to: "/activity", icon: History },
+  { label: "Settings", to: "/settings", icon: Settings },
+] as const;
 const moreDestinations = [
   { label: "Search", to: "/search", icon: Search },
   { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
   { label: "Projects", to: "/projects", icon: Folder },
-  { label: "Routines", to: "/routines", icon: Repeat },
-  { label: "Artifacts", to: "/artifacts", icon: Boxes },
-  { label: "Agents", to: "/agents/all", icon: Network },
-  { label: "Skills", to: "/skills", icon: Boxes },
-  { label: "Plugins", to: "/apps", icon: Unplug },
-  { label: "Audit", to: "/activity", icon: History },
-  { label: "Settings", to: "/settings", icon: Settings },
+  ...WORK_PAGES, ...TEAM_PAGES, ...MANAGE_PAGES,
 ] as const;
+
+/** A sidebar section's open or closed state, remembered on this device. */
+function useRememberedOpen(section: string, initial = true): [boolean, (open: boolean) => void] {
+  const key = `orqad.sidebar.${section}.open`;
+  const [open, setOpen] = useState(() => {
+    try { const saved = window.localStorage.getItem(key); return saved === null ? initial : saved === "true"; } catch { return initial; }
+  });
+  return [open, (next: boolean) => {
+    setOpen(next);
+    try { window.localStorage.setItem(key, String(next)); } catch { /* private mode: keep it for this visit */ }
+  }];
+}
 
 export function buildPinnedNavigationItems(
   pins: readonly string[],
@@ -150,13 +173,11 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
       : moreDestinations;
     return experimental?.enableCases ? [...base, { label: "Cases", to: "/cases", icon: Boxes }] : base;
   }, [experimental?.enableCases, responsibilitiesHome]);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const [workOpen, setWorkOpen] = useState(true);
-  const [organizationOpen, setOrganizationOpen] = useState(true);
-  const [recentsOpen, setRecentsOpen] = useState(true);
-  const moreContentRef = useRef<HTMLDivElement>(null);
+  const [workOpen, setWorkOpen] = useRememberedOpen("work");
+  const [teamOpen, setTeamOpen] = useRememberedOpen("team");
+  const [manageOpen, setManageOpen] = useRememberedOpen("manage");
+  const [recentsOpen, setRecentsOpen] = useRememberedOpen("recents");
   const { entries: recentTasks, pinnedTasks } = useRecentTasks({ companyId, userId, pinnedTaskIds });
-  const { isMobile, setSidebarOpen } = useSidebar();
   // Warm opens only while the Recents list is on screen.
   const location = useLocation();
   useRecentTaskOpenWarmup({ companyId, userId, tasks: session.isSuccess ? recentTasks : NO_RECENT_TASKS, navigationKey: location.pathname });
@@ -208,36 +229,25 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
         </div>
       </div>
       <div className="coordinator-sidebar-sections">
-        <SidebarProjects />
         <SidebarSection label="Work" collapsible={{ open: workOpen, onOpenChange: setWorkOpen }}>
           <div className="group/coordinator-new relative">
             <SidebarNavItem to="/issues" label="Tasks" icon={CircleCheck} className="design-sidebar-item pr-9" />
             <button type="button" aria-label="New task" title="New task" onClick={() => openNewIssue()}
               className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground opacity-0 transition-opacity group-hover/coordinator-new:opacity-100 group-focus-within/coordinator-new:opacity-100 pointer-coarse:opacity-100 hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring"><Plus className="size-4" /></button>
           </div>
-          <SidebarNavItem className="design-sidebar-item" to="/goals" label="Goals" icon={Target} />
+          {[...WORK_PAGES, ...(experimental?.enableCases ? [{ label: "Cases", to: "/cases", icon: Boxes }] : [])].map(({ label, to, icon }) =>
+            <SidebarNavItem key={to} className="design-sidebar-item" to={to} label={label} icon={icon} />)}
         </SidebarSection>
+        <SidebarProjects />
         <SidebarAgents />
-        <SidebarSection label="Organization" collapsible={{ open: organizationOpen, onOpenChange: setOrganizationOpen }}>
-          <SidebarNavItem className="design-sidebar-item" to="/org" label="Org" icon={Network} />
-          <SidebarNavItem className="design-sidebar-item" to="/teams-catalog" label="Ready-made teams" icon={UsersRound} />
+        <SidebarSection label="Team" collapsible={{ open: teamOpen, onOpenChange: setTeamOpen }}>
+          {TEAM_PAGES.filter(({ to }) => to !== "/agents/all").map(({ label, to, icon }) =>
+            <SidebarNavItem key={to} className="design-sidebar-item" to={to} label={label} icon={icon} />)}
         </SidebarSection>
-      </div>
-      <div className="design-sidebar-primary">
-        <Flyout open={moreOpen} onOpenChange={setMoreOpen}>
-          <FlyoutTrigger asChild><button type="button" aria-label="More workspace pages" className="design-sidebar-item flex w-auto items-center gap-2.5 rounded-lg py-1.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring"><MoreHorizontal className="size-4 shrink-0" /><span>More</span></button></FlyoutTrigger>
-          <FlyoutContent ref={moreContentRef} tabIndex={-1} onOpenAutoFocus={(event) => { event.preventDefault(); moreContentRef.current?.focus(); }} side={isMobile ? "bottom" : "right"} align="start" className="w-56 p-1" aria-label="More workspace pages">
-            {destinations.map(({ label, to, icon: Icon }, index) => <div key={to}>
-                {index === 6 || index === 10 ? <div role="separator" className="my-1 border-t border-border" /> : null}
-                <div className="group/navigation-pin relative flex items-center rounded-sm transition-colors hover:bg-accent">
-                  <Link to={to} onClick={() => { setMoreOpen(false); if (isMobile) setSidebarOpen(false); }} className="flex min-w-0 flex-1 items-center gap-2 rounded-sm px-2 py-1.5 pr-10 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    <Icon className="size-4 shrink-0 text-muted-foreground" />{label}
-                  </Link>
-                  <NavigationPinButton pinKey={to} label={label} pins={pinnedNavigation} className="absolute right-0.5 top-1/2 size-8 -translate-y-1/2 rounded-sm opacity-0 transition-opacity group-hover/navigation-pin:opacity-100 group-focus-within/navigation-pin:opacity-100 pointer-coarse:opacity-100" />
-                </div>
-              </div>)}
-          </FlyoutContent>
-        </Flyout>
+        <SidebarSection label="Manage" collapsible={{ open: manageOpen, onOpenChange: setManageOpen }}>
+          {MANAGE_PAGES.map(({ label, to, icon }) =>
+            <SidebarNavItem key={to} className="design-sidebar-item" to={to} label={label} icon={icon} />)}
+        </SidebarSection>
       </div>
       {pinnedNavigation.error && <p role="alert" className="px-4 py-2 text-xs text-destructive">{pinnedNavigation.error}</p>}
       {session.isSuccess && recents.length > 0 && <div className="design-sidebar-recents"><SidebarSection label="Recents" collapsible={{ open: recentsOpen, onOpenChange: setRecentsOpen }}>

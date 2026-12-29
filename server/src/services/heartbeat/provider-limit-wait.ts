@@ -47,6 +47,8 @@ export interface ProviderLimitWaitDependencies {
    * decided read-only before dispatch; null is the credential's default quota.
    */
   providerQuotaScope?: (agent: Agent, run: HeartbeatRun) => Promise<string | null>;
+  /** Whether the company's backup AI key takes over for this agent while its main key is limited. */
+  backupKeyCovers?: (agent: Agent) => Promise<boolean>;
 }
 
 /** How an SSH environment signs the harness in; null when no SSH environment applies. */
@@ -78,6 +80,8 @@ export function createProviderLimitWait(db: Db, deps: ProviderLimitWaitDependenc
     if (options.resumingAdmittedRun || options.conversation) return false;
     if (run.invocationSource === "on_demand" && run.triggerDetail === "manual") return false;
     if (parseObject(parseObject(agent.runtimeConfig).aiConnection).mode === "router") return false;
+    // A configured backup key replaces a limited main key when the run starts.
+    if (deps.backupKeyCovers && await deps.backupKeyCovers(agent).catch(() => false)) return false;
     const now = new Date();
     // The limit belongs to the credential it was reported on. A run that would
     // use another account, or whose limited account was revoked, is not held.

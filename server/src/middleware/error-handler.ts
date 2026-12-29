@@ -23,7 +23,7 @@ import { isExpectedMcpConnectionFailure } from "../services/mcp-connection-failu
 import { isExpectedOAuthProviderFailure } from "../services/tool-access/oauth/provider-failure-diagnostics.js";
 import { isOpenRouterCatalogUnavailable } from "../services/openrouter-models.js";
 import { ENVIRONMENT_PROVIDER_UNAVAILABLE_CODE, readTransientSandboxCreationRefusal } from "../services/environment-provider-unavailable-error.js";
-import { isEndedDbPoolError } from "../database-retry.js";
+import { isDbConnectionLimitError, isEndedDbPoolError } from "../database-retry.js";
 import { ToolGatewayHttpError } from "../services/tool-gateway.js";
 import { isStorageCredentialRejection, isStorageUnavailableError, recordedStorageFailureDiagnostics, STORAGE_TEMPORARILY_UNAVAILABLE_MESSAGE, STORAGE_UNAVAILABLE_CODE } from "../storage/storage-unavailable.js";
 
@@ -344,6 +344,18 @@ export function errorHandler(
     if (!res.headersSent) {
       res.set("Retry-After", "2");
       res.status(503).json({ error: rootError.message, code: rootError.code });
+    } else {
+      res.end();
+    }
+    return;
+  }
+
+  // Every database connection is taken. It clears by itself, so clients are
+  // told to wait and retry instead of showing a permanent failure.
+  if (isDbConnectionLimitError(rootError)) {
+    if (!res.headersSent) {
+      res.set("Retry-After", "2");
+      res.status(503).json({ error: "Orqad is busy. Try again in a moment.", code: "database_busy" });
     } else {
       res.end();
     }

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useSignOut } from "@/hooks/useSignOut";
 import { RefreshCw } from "lucide-react";
 import { Navigate, Outlet, useLocation } from "@/lib/router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -15,16 +14,14 @@ import { reconnectDelayFor, retryWhileTransient } from "@/lib/query-client";
 import { queryKeys } from "@/lib/queryKeys";
 import { BootstrapPendingPage } from "@/components/BootstrapPendingPage";
 import { PaperclipLoading } from "@/components/AnimatedPaperclipIcon";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CloudSignIn } from "@/components/CloudSignIn";
 import { useSuppressConnectionBanner } from "@/components/ConnectionStatusBanner";
+import { WAITLIST_PATH } from "@/lib/waitlist";
 import { clearCloudSignInAttempt } from "@/lib/cloud-sign-in";
 
 /** Poll while the server reports `starting`; outages are polled by `lib/connectivity`. */
 const SERVER_STARTING_POLL_MS = 5_000;
-/** How often the waitlist screen checks whether an admin has approved the account. */
-const WAITLIST_POLL_MS = 20_000;
 
 export function CloudAccessError({
   temporary,
@@ -54,39 +51,6 @@ export function CloudAccessError({
           {retrying ? "Connecting…" : "Try again"}
         </Button>
       </div>
-    </div>
-  );
-}
-
-function NoBoardAccessPage() {
-  const signOut = useSignOut();
-  const queryClient = useQueryClient();
-  useEffect(() => {
-    const timer = setInterval(() => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.auth.session });
-      void queryClient.invalidateQueries({ queryKey: queryKeys.access.currentBoardAccess });
-      void queryClient.invalidateQueries({ queryKey: queryKeys.companies.all });
-    }, WAITLIST_POLL_MS);
-    return () => clearInterval(timer);
-  }, [queryClient]);
-  return (
-    <div className="mx-auto max-w-xl px-4 py-10">
-      <Card className="block space-y-3 p-6">
-        <h1 className="text-xl font-semibold">You're on the waitlist</h1>
-        <p className="text-sm text-muted-foreground">
-          Thanks for signing up. An admin will review your application and share a link to set up your squad once
-          it's approved. If you keep this page open, it moves on by itself.
-        </p>
-        <p className="text-sm text-muted-foreground">
-          Were you invited to an existing organization? Open the invite link you were sent while signed in to this
-          account.
-        </p>
-        <div className="pt-2">
-          <Button variant="outline" onClick={() => signOut.mutate()} disabled={signOut.isPending}>
-            {signOut.isPending ? "Signing out…" : "Sign out"}
-          </Button>
-        </div>
-      </Card>
     </div>
   );
 }
@@ -243,7 +207,9 @@ export function CloudAccessGate({ allowMembershipRequest = false }: { allowMembe
   // Private invitation pages may let signed-in nonmembers request access.
   // Their token APIs still enforce membership before granting any authority.
   if (!hasBoardAccess) {
-    return <NoBoardAccessPage />;
+    // Signed in but not approved yet: back to the landing page, which shows the waitlist dialog.
+    // Keyed by location: sign-up navigates here twice in a row, and a reused Navigate ignores the second.
+    return <Navigate key={location.key} to={WAITLIST_PATH} replace />;
   }
 
   // Outages after the board opened are shown by the app-level

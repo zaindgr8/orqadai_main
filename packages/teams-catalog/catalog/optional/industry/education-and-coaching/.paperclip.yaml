@@ -1,0 +1,30 @@
+schema: paperclip/v1
+schemaVersion: 7
+tasks:
+  learn-our-business:
+    status: backlog
+routines:
+  enquiry-follow-ups:
+    status: paused
+    triggers:
+      - kind: schedule
+        label: Weekdays
+        enabled: true
+        cronExpression: "0 9 * * 1-5"
+        timezone: UTC
+  weekly-newsletter:
+    status: paused
+    triggers:
+      - kind: schedule
+        label: Thursdays
+        enabled: true
+        cronExpression: "0 10 * * 4"
+        timezone: UTC
+  student-check-ins:
+    status: paused
+    triggers:
+      - kind: schedule
+        label: Mondays
+        enabled: true
+        cronExpression: "0 11 * * 1"
+        timezone: UTC

@@ -143,7 +143,7 @@ describe("CloudAccessGate", () => {
     unmountRoot(root);
   });
 
-  it("shows a no-access message for signed-in users without org access", async () => {
+  it("sends signed-in users without org access to the waitlist", async () => {
     mockAuthApi.getSession.mockResolvedValue({
       session: { id: "session-1", userId: "user-1" },
       user: { id: "user-1", email: "user@example.com", name: "User", image: null },
@@ -158,9 +158,8 @@ describe("CloudAccessGate", () => {
     });
 
     const root = renderGate(container);
-    await waitForText(container, "No organization access");
+    await waitForText(container, "Navigate:/?waitlist=1");
 
-    expect(container.textContent).toContain("No organization access");
     expect(container.textContent).not.toContain("Outlet content");
 
     unmountRoot(root);
@@ -219,7 +218,7 @@ describe("CloudAccessGate", () => {
     await waitForText(container, "Outlet content");
 
     expect(container.textContent).toContain("Outlet content");
-    expect(container.textContent).not.toContain("No organization access");
+    expect(container.textContent).not.toContain("Navigate:");
 
     unmountRoot(root);
   });

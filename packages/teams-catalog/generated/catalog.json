@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@paperclipai/teams-catalog",
   "packageVersion": "0.1.0",
-  "generatedAt": "2026-12-10T15:28:02.849Z",
+  "generatedAt": "2026-12-12T11:02:58.349Z",
   "teams": [
     {
       "id": "paperclipai:bundled:company-defaults:core-exec-team",
@@ -534,6 +534,1333 @@
       "trustLevel": "markdown_only",
       "compatibility": "compatible",
       "contentHash": "sha256:06822cec5f2b6910cb37ba0ebd5e04ed5c7e34f77225564ddddc2470779cdaa6"
+    },
+    {
+      "id": "paperclipai:optional:industry:clinic",
+      "key": "paperclipai/optional/industry/clinic",
+      "kind": "optional",
+      "category": "industry",
+      "slug": "clinic",
+      "name": "Clinic & Practice",
+      "description": "A ready-made team for clinics and health practices that drafts replies to patient enquiries, reviews and reminders and writes health-aware posts, with your approval before anything goes out.",
+      "path": "catalog/optional/industry/clinic",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "clinic",
+        "dental",
+        "healthcare",
+        "physiotherapy",
+        "services"
+      ],
+      "tags": [
+        "healthcare",
+        "clinic",
+        "patients",
+        "reviews",
+        "routines"
+      ],
+      "counts": {
+        "agents": 4,
+        "projects": 1,
+        "tasks": 1,
+        "routines": 3,
+        "localSkills": 2,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "practice-manager"
+      ],
+      "agentSlugs": [
+        "health-content-writer",
+        "patient-coordinator",
+        "practice-manager",
+        "reviews-specialist"
+      ],
+      "projectSlugs": [
+        "clinic"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "clinic-profile",
+          "agentSlugs": [
+            "health-content-writer",
+            "patient-coordinator",
+            "practice-manager",
+            "reviews-specialist"
+          ],
+          "resolved": true,
+          "localPath": "skills/clinic-profile/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "patient-messages",
+          "agentSlugs": [
+            "patient-coordinator",
+            "practice-manager",
+            "reviews-specialist"
+          ],
+          "resolved": true,
+          "localPath": "skills/patient-messages/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 2511,
+          "sha256": "793440c8dc3c99278e3433aa78c4c148c864872779da1ed9ba60134c6a6122c7"
+        },
+        {
+          "path": ".paperclip.yaml",
+          "kind": "extension",
+          "sizeBytes": 643,
+          "sha256": "e6697aee37c1755d69e679a80edc8023a4c3b629ae1e1f3c96906cd1004892ed"
+        },
+        {
+          "path": "agents/health-content-writer/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1318,
+          "sha256": "fe73646db3a9002f0de7370b237feb42e86fa8e88df868bb8f51a2c9bda03267"
+        },
+        {
+          "path": "agents/patient-coordinator/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1256,
+          "sha256": "ea1bd88a42557a86f85acc2a206f6bf9c61f1121630fd9f2f8287d8d374da72d"
+        },
+        {
+          "path": "agents/practice-manager/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1589,
+          "sha256": "216363098d141f1b0016dec414a4ebbe1589a0969c7129bf431c9ef4ccf21993"
+        },
+        {
+          "path": "agents/reviews-specialist/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1216,
+          "sha256": "5057b2ed571c06f4bfc2080d59e59b4dc168489e96717fbbc1c88521dd3a9b40"
+        },
+        {
+          "path": "projects/clinic/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 326,
+          "sha256": "c4a138df018c32d497ae5e31fc3c598b96f7a7fbff50b84ccae3bfaa86f682db"
+        },
+        {
+          "path": "projects/clinic/tasks/enquiry-replies/TASK.md",
+          "kind": "task",
+          "sizeBytes": 254,
+          "sha256": "895a7227b14450a3e753cd83c78753305a592d280ac77fe1051200e3bd141003"
+        },
+        {
+          "path": "projects/clinic/tasks/learn-our-business/TASK.md",
+          "kind": "task",
+          "sizeBytes": 303,
+          "sha256": "33eed62dff1d0ef44a806275e2d29b8ab396033367fd0d6f8e463fed23f7f6f0"
+        },
+        {
+          "path": "projects/clinic/tasks/monthly-health-post/TASK.md",
+          "kind": "task",
+          "sizeBytes": 265,
+          "sha256": "da1cb7caac44825a4be65cc8f36000a6a8863208729ee8dfc7e8f3a49dce56a0"
+        },
+        {
+          "path": "projects/clinic/tasks/review-replies/TASK.md",
+          "kind": "task",
+          "sizeBytes": 270,
+          "sha256": "7f19214bea701e6cefcb6ada76405e670fd094bef6139d9b3985752defa36a5e"
+        },
+        {
+          "path": "skills/clinic-profile/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 1114,
+          "sha256": "26e2dabe6252259a6466d6dbaf4ede5e0ad5b77e2dee7edbfc77ecc00fe6d120"
+        },
+        {
+          "path": "skills/patient-messages/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 868,
+          "sha256": "9896254139fd79784f0ea9df93f8bf08b916de41a4635555e8685d75bc0de4d7"
+        }
+      ],
+      "trustLevel": "assets",
+      "compatibility": "compatible",
+      "contentHash": "sha256:5cae08ea6cfb6183fc485d172a43daba51921f1a02cfd9e2deffd84e5f5a03dd"
+    },
+    {
+      "id": "paperclipai:optional:industry:consultancy",
+      "key": "paperclipai/optional/industry/consultancy",
+      "kind": "optional",
+      "category": "industry",
+      "slug": "consultancy",
+      "name": "Consultancy",
+      "description": "A ready-made consultancy team that finds and researches prospects, drafts proposals, publishes thought leadership and prepares client meetings, with your approval before anything goes out.",
+      "path": "catalog/optional/industry/consultancy",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "consultancy",
+        "professional-services",
+        "agency",
+        "services"
+      ],
+      "tags": [
+        "consulting",
+        "proposals",
+        "business-development",
+        "thought-leadership",
+        "routines"
+      ],
+      "counts": {
+        "agents": 4,
+        "projects": 1,
+        "tasks": 1,
+        "routines": 3,
+        "localSkills": 3,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "practice-lead"
+      ],
+      "agentSlugs": [
+        "business-development",
+        "practice-lead",
+        "research-analyst",
+        "thought-leadership-writer"
+      ],
+      "projectSlugs": [
+        "consultancy"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "consultancy-profile",
+          "agentSlugs": [
+            "business-development",
+            "practice-lead",
+            "research-analyst",
+            "thought-leadership-writer"
+          ],
+          "resolved": true,
+          "localPath": "skills/consultancy-profile/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "proposal-writing",
+          "agentSlugs": [
+            "practice-lead"
+          ],
+          "resolved": true,
+          "localPath": "skills/proposal-writing/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "prospect-research",
+          "agentSlugs": [
+            "business-development",
+            "research-analyst"
+          ],
+          "resolved": true,
+          "localPath": "skills/prospect-research/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 2387,
+          "sha256": "7719b566080daae32a3a3a71c8116abfd7043b60cc0c6a2b3946c24bc0bed022"
+        },
+        {
+          "path": ".paperclip.yaml",
+          "kind": "extension",
+          "sizeBytes": 641,
+          "sha256": "0c3c0c5eb0e109e6b9a6dcf74854329687de70e1a75c0afa8defae5065ce3ec9"
+        },
+        {
+          "path": "agents/business-development/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1118,
+          "sha256": "d3ea962a921528aa2657912f1a278c613439f070e8b438e8df22ba16fd6516d1"
+        },
+        {
+          "path": "agents/practice-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1473,
+          "sha256": "f13ddda7fc1fb1a7c871e879638fa8d73a62cd11ec40720c9c45445aa2556ca4"
+        },
+        {
+          "path": "agents/research-analyst/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1098,
+          "sha256": "6694833ed6e8a6959ba7499063f84dd8faa7a531586cf5e98e033e9bb285725a"
+        },
+        {
+          "path": "agents/thought-leadership-writer/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1129,
+          "sha256": "d6c98760b63fc78f700cd1af4cfb45fd9b3876f31437123390000e75f424d1ff"
+        },
+        {
+          "path": "projects/consultancy/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 292,
+          "sha256": "4ef09d49ffa40e7b8f432708028e2e60bcde623cd8cddc74587be153bc8980ef"
+        },
+        {
+          "path": "projects/consultancy/tasks/learn-our-business/TASK.md",
+          "kind": "task",
+          "sizeBytes": 310,
+          "sha256": "af342d9c14f6b9e126ddaeb89b1f04a572452c4302280a77b3f29f6de0a73a44"
+        },
+        {
+          "path": "projects/consultancy/tasks/meeting-briefs/TASK.md",
+          "kind": "task",
+          "sizeBytes": 272,
+          "sha256": "a78ce6822a26ed5d092d7fed2056dada111cfd71ce6029343cdc36b045a77be2"
+        },
+        {
+          "path": "projects/consultancy/tasks/weekly-article/TASK.md",
+          "kind": "task",
+          "sizeBytes": 271,
+          "sha256": "d09d99af2d35497af0bfbc3a4027af45d72d0b69c7dbf0b6839d72a30dbfd568"
+        },
+        {
+          "path": "projects/consultancy/tasks/weekly-prospect-list/TASK.md",
+          "kind": "task",
+          "sizeBytes": 285,
+          "sha256": "97ad127f185dee98c8c42be16aa1b33bec72319331447f5b59d30a247cd45d04"
+        },
+        {
+          "path": "skills/consultancy-profile/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 1117,
+          "sha256": "e48641584afda4deb618c32427e6fad876231e65aa4d51cbde0627209906db0d"
+        },
+        {
+          "path": "skills/proposal-writing/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 701,
+          "sha256": "1a35d0f2d0c2a784b581af0c7142a5a094bf514a57116948783eeeb75d16e0a2"
+        },
+        {
+          "path": "skills/prospect-research/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 716,
+          "sha256": "cb40c2af56bfa6ce56178f45e20bcc156503ffe2cd69a1c792197d373de0e4d9"
+        }
+      ],
+      "trustLevel": "assets",
+      "compatibility": "compatible",
+      "contentHash": "sha256:e275d8ffb3cd17714ca80db998695f2e086910211759f9292a45767f6b73037e"
+    },
+    {
+      "id": "paperclipai:optional:industry:ecommerce",
+      "key": "paperclipai/optional/industry/ecommerce",
+      "kind": "optional",
+      "category": "industry",
+      "slug": "ecommerce",
+      "name": "E-commerce Store",
+      "description": "A ready-made online store team that writes product pages, answers customer emails, plans promotions and watches stock and reviews, with your approval before anything goes live.",
+      "path": "catalog/optional/industry/ecommerce",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "ecommerce",
+        "retail",
+        "dtc",
+        "marketplace-seller"
+      ],
+      "tags": [
+        "ecommerce",
+        "products",
+        "customer-support",
+        "promotions",
+        "routines"
+      ],
+      "counts": {
+        "agents": 4,
+        "projects": 1,
+        "tasks": 1,
+        "routines": 3,
+        "localSkills": 4,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "store-manager"
+      ],
+      "agentSlugs": [
+        "customer-support",
+        "product-copywriter",
+        "store-analyst",
+        "store-manager"
+      ],
+      "projectSlugs": [
+        "online-store"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "customer-replies",
+          "agentSlugs": [
+            "customer-support"
+          ],
+          "resolved": true,
+          "localPath": "skills/customer-replies/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "ecommerce-profile",
+          "agentSlugs": [
+            "customer-support",
+            "product-copywriter",
+            "store-analyst",
+            "store-manager"
+          ],
+          "resolved": true,
+          "localPath": "skills/ecommerce-profile/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "product-page-writing",
+          "agentSlugs": [
+            "product-copywriter"
+          ],
+          "resolved": true,
+          "localPath": "skills/product-page-writing/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "promotion-planning",
+          "agentSlugs": [
+            "store-manager"
+          ],
+          "resolved": true,
+          "localPath": "skills/promotion-planning/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 2349,
+          "sha256": "ffecb7bc6b684c3f0b51562a0d7707a3dee649601c33e0547ff0b2d132bdf00b"
+        },
+        {
+          "path": ".paperclip.yaml",
+          "kind": "extension",
+          "sizeBytes": 657,
+          "sha256": "86e34d2fce8000cb4bc9cef9a2038b62ae42a6f53dddc8aa881e1dd678dbbe90"
+        },
+        {
+          "path": "agents/customer-support/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1124,
+          "sha256": "0169eb5ca59212cb92de4bd433445da4a5e05e176e4b74fc52066dea2a5db133"
+        },
+        {
+          "path": "agents/product-copywriter/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1115,
+          "sha256": "d9310248d43d9aa4467f43a278facf065acd1bc45d97ad549933aec035598b29"
+        },
+        {
+          "path": "agents/store-analyst/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1091,
+          "sha256": "b30d24c32610de4f243e8fe4c7ada8dbfc380aaafcc29a4cdcba531e86f62a89"
+        },
+        {
+          "path": "agents/store-manager/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1473,
+          "sha256": "a8a9921a47678100e48ae1816b9e3e80e1c3336c76ff186ffbcc0a8cb19adee8"
+        },
+        {
+          "path": "projects/online-store/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 315,
+          "sha256": "df919c9a4bc926c66a4ac85ffd5836a79470efe9a2bfe781b837f7a8fcb44a90"
+        },
+        {
+          "path": "projects/online-store/tasks/learn-our-business/TASK.md",
+          "kind": "task",
+          "sizeBytes": 309,
+          "sha256": "3bd34baabe0c08c8727aff0c48b9a2d10208bf720110e3af495afb311f8e7376"
+        },
+        {
+          "path": "projects/online-store/tasks/stock-and-reviews-check/TASK.md",
+          "kind": "task",
+          "sizeBytes": 263,
+          "sha256": "34c726fd996bccb70d74ac1e2ca44393cc192c7aa0543b7a6f2dbdc6cf70c3f0"
+        },
+        {
+          "path": "projects/online-store/tasks/support-inbox-drafts/TASK.md",
+          "kind": "task",
+          "sizeBytes": 288,
+          "sha256": "8e87b1b6a76e0e9249b3fbddac1ce5646858ea279df769e3ff0f842a0a5de54a"
+        },
+        {
+          "path": "projects/online-store/tasks/weekly-promotion-plan/TASK.md",
+          "kind": "task",
+          "sizeBytes": 272,
+          "sha256": "0c863337e813ef3d5a5004f039fecf6c5fe895dc77f0aad8b638074aa83e59d5"
+        },
+        {
+          "path": "skills/customer-replies/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 724,
+          "sha256": "7ba3a757d41303187589c9f10e6d0eb17624e4d5cb5c4da3585eb9f577f2f165"
+        },
+        {
+          "path": "skills/ecommerce-profile/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 1138,
+          "sha256": "7c6fc3d12f188422aad5abb7bf91e91f6b74da6ed7e918487a0388705c382f8d"
+        },
+        {
+          "path": "skills/product-page-writing/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 745,
+          "sha256": "e1d04f644780cca2f179e3a70d52d7b74cc7e2c6eaedbbdda9b92f62399c1b1b"
+        },
+        {
+          "path": "skills/promotion-planning/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 647,
+          "sha256": "234eb69c36003ba26bea229f97f9217efcccb92f3c9a889bd5769e4b2c7202a1"
+        }
+      ],
+      "trustLevel": "assets",
+      "compatibility": "compatible",
+      "contentHash": "sha256:af6bba3caf136b7462eaff47a048f6b403f073cf0d0362d61b687c5d1607b22d"
+    },
+    {
+      "id": "paperclipai:optional:industry:education-and-coaching",
+      "key": "paperclipai/optional/industry/education-and-coaching",
+      "kind": "optional",
+      "category": "industry",
+      "slug": "education-and-coaching",
+      "name": "Education & Coaching",
+      "description": "A ready-made team for tutors, coaches and course creators that answers student enquiries, drafts lessons and newsletters, and follows up leads, with your approval before anything goes out.",
+      "path": "catalog/optional/industry/education-and-coaching",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "education",
+        "coaching",
+        "online-courses",
+        "tutoring",
+        "services"
+      ],
+      "tags": [
+        "education",
+        "coaching",
+        "courses",
+        "enrolment",
+        "routines"
+      ],
+      "counts": {
+        "agents": 4,
+        "projects": 1,
+        "tasks": 1,
+        "routines": 3,
+        "localSkills": 2,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "program-director"
+      ],
+      "agentSlugs": [
+        "community-and-content",
+        "curriculum-designer",
+        "enrolment-advisor",
+        "program-director"
+      ],
+      "projectSlugs": [
+        "education"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "education-and-coaching-profile",
+          "agentSlugs": [
+            "community-and-content",
+            "curriculum-designer",
+            "enrolment-advisor",
+            "program-director"
+          ],
+          "resolved": true,
+          "localPath": "skills/education-and-coaching-profile/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "lesson-planning",
+          "agentSlugs": [
+            "curriculum-designer",
+            "program-director"
+          ],
+          "resolved": true,
+          "localPath": "skills/lesson-planning/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 2375,
+          "sha256": "405d1190e052db741b6dcbed8998c990d7952fc21ffeea563f13c1abdb1b53da"
+        },
+        {
+          "path": ".paperclip.yaml",
+          "kind": "extension",
+          "sizeBytes": 645,
+          "sha256": "b30d268181f7b8c8f9782038059a1c8ebfe9e50f02ee2493eff48b77408d0caf"
+        },
+        {
+          "path": "agents/community-and-content/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1035,
+          "sha256": "72499567c25ee5d3dd0a2a8aea785902d306fa12c4f9f41581c1129c7b161296"
+        },
+        {
+          "path": "agents/curriculum-designer/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1107,
+          "sha256": "e26140f5e77f075464c62cadb32f3c45acd15b3f3a574d7f5a32ae1ff5c08ca0"
+        },
+        {
+          "path": "agents/enrolment-advisor/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1100,
+          "sha256": "2e019cf43f4b7a74403c7d7084f4b952d69b9eb4ed2b349bff0a06c06a73030c"
+        },
+        {
+          "path": "agents/program-director/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1463,
+          "sha256": "7b6f679863f70e04f301a82d6577b12ecd560a99a3cc8ceda2170e63650fe54d"
+        },
+        {
+          "path": "projects/education/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 311,
+          "sha256": "f6be9701cffd2d13df3c19dc7d810407961ab54f0563f35cd2e2d1eb97174b3b"
+        },
+        {
+          "path": "projects/education/tasks/enquiry-follow-ups/TASK.md",
+          "kind": "task",
+          "sizeBytes": 265,
+          "sha256": "bcf377b224fe3d3160652954552792a472b373d24a09d549a592e2c5376d5cf5"
+        },
+        {
+          "path": "projects/education/tasks/learn-our-business/TASK.md",
+          "kind": "task",
+          "sizeBytes": 322,
+          "sha256": "b48d7a71bc962f31216e6407cb706427be9cdffcddd2a7044bfe0627ebe548c5"
+        },
+        {
+          "path": "projects/education/tasks/student-check-ins/TASK.md",
+          "kind": "task",
+          "sizeBytes": 250,
+          "sha256": "45a5031d4f9b54fb229277941e05dc45aa4abcf51d15acf9123a117ccd794e69"
+        },
+        {
+          "path": "projects/education/tasks/weekly-newsletter/TASK.md",
+          "kind": "task",
+          "sizeBytes": 226,
+          "sha256": "a77fbf28b05ef12246357914a97a64c5433120f106249ce44f3f057db1c76a4a"
+        },
+        {
+          "path": "skills/education-and-coaching-profile/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 1170,
+          "sha256": "2e97fafaca8943576bd28eed2c5bdc17c756e9eeaae4ca45f3b48cd30a29f628"
+        },
+        {
+          "path": "skills/lesson-planning/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 595,
+          "sha256": "e2e13dabd7db902854b3aab2af0693a29e301d40f0d22c7298a0cabd27a1dd9c"
+        }
+      ],
+      "trustLevel": "assets",
+      "compatibility": "compatible",
+      "contentHash": "sha256:7a381242d904a60f513d523034f5f9b2e6dcf5051c838818a99465288abc0e69"
+    },
+    {
+      "id": "paperclipai:optional:industry:marketing-agency",
+      "key": "paperclipai/optional/industry/marketing-agency",
+      "kind": "optional",
+      "category": "industry",
+      "slug": "marketing-agency",
+      "name": "Marketing Agency",
+      "description": "A ready-made agency team that prepares client reports, drafts campaign content for each client and finds new business, with your approval before anything goes to a client.",
+      "path": "catalog/optional/industry/marketing-agency",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "agency",
+        "marketing-agency",
+        "creative-agency",
+        "services"
+      ],
+      "tags": [
+        "agency",
+        "client-reporting",
+        "campaigns",
+        "new-business",
+        "routines"
+      ],
+      "counts": {
+        "agents": 4,
+        "projects": 1,
+        "tasks": 1,
+        "routines": 3,
+        "localSkills": 2,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "account-director"
+      ],
+      "agentSlugs": [
+        "account-director",
+        "campaign-creator",
+        "new-business",
+        "performance-analyst"
+      ],
+      "projectSlugs": [
+        "agency"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "client-reporting",
+          "agentSlugs": [
+            "account-director",
+            "performance-analyst"
+          ],
+          "resolved": true,
+          "localPath": "skills/client-reporting/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "marketing-agency-profile",
+          "agentSlugs": [
+            "account-director",
+            "campaign-creator",
+            "new-business",
+            "performance-analyst"
+          ],
+          "resolved": true,
+          "localPath": "skills/marketing-agency-profile/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 2350,
+          "sha256": "37f61e48713adc32d6af69eb6294b9514e90d92672ca59fce8a643f154c42852"
+        },
+        {
+          "path": ".paperclip.yaml",
+          "kind": "extension",
+          "sizeBytes": 655,
+          "sha256": "46c009e285b6e7232d87c129297553ebf53c7eb9a6fa5336f245a18e52541179"
+        },
+        {
+          "path": "agents/account-director/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1525,
+          "sha256": "48abe6fc3452a99c6c95aa795cd1d3f2c1010cad571ea11b08da9ef3b4467056"
+        },
+        {
+          "path": "agents/campaign-creator/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1062,
+          "sha256": "ac592eabb140ae728478cc3707a065e9d05cf5ed13ab7364c85e251a4cf559b9"
+        },
+        {
+          "path": "agents/new-business/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1074,
+          "sha256": "5be1f7cc61a0d9369fc4e79f10ddb5133204f71e8136f8bc43975aeff3d4034d"
+        },
+        {
+          "path": "agents/performance-analyst/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1104,
+          "sha256": "bfd2ff9c52f1b583948909f40262a72d372fe5c2b76f5465e8c08c9d0ef0dc12"
+        },
+        {
+          "path": "projects/agency/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 322,
+          "sha256": "9202109d9ccc54a2fc96de1899f56924ed4273a6d667ca35cfeacac92d6fbd00"
+        },
+        {
+          "path": "projects/agency/tasks/learn-our-business/TASK.md",
+          "kind": "task",
+          "sizeBytes": 313,
+          "sha256": "bd99a2165ea5eddbd4be63b963e0e1476507b2eb8338e5c0bc186fe244c735f7"
+        },
+        {
+          "path": "projects/agency/tasks/monday-client-reports/TASK.md",
+          "kind": "task",
+          "sizeBytes": 242,
+          "sha256": "a0a0465e0ebf560e8ca9479c62ff2597f7a7a162f40801289e9b7ed846f6e1bf"
+        },
+        {
+          "path": "projects/agency/tasks/new-business-outreach/TASK.md",
+          "kind": "task",
+          "sizeBytes": 240,
+          "sha256": "daaae0dd9cc5520871377a57eb6b50000113012a25f0f4d63924de2e9c2f37bc"
+        },
+        {
+          "path": "projects/agency/tasks/weekly-campaign-drafts/TASK.md",
+          "kind": "task",
+          "sizeBytes": 252,
+          "sha256": "02c393540cd98e7375a89b74287013c7ef8d6b94d517434f1395a62347807e70"
+        },
+        {
+          "path": "skills/client-reporting/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 703,
+          "sha256": "8a66463643d815745ffe78ef1bfd648c35b7ed29523bad145fe9c4407fe9ceba"
+        },
+        {
+          "path": "skills/marketing-agency-profile/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 1155,
+          "sha256": "3b2b49e7a8305c5ce1784208b466220928ca8a4be6aba28ecab4c7ab54b83498"
+        }
+      ],
+      "trustLevel": "assets",
+      "compatibility": "compatible",
+      "contentHash": "sha256:fb3fdb998b2dac69f800c3d574e340254b55d64ab76be1defe349ed45890c743"
+    },
+    {
+      "id": "paperclipai:optional:industry:real-estate",
+      "key": "paperclipai/optional/industry/real-estate",
+      "kind": "optional",
+      "category": "industry",
+      "slug": "real-estate",
+      "name": "Real Estate",
+      "description": "A ready-made real estate team that answers buyer and seller enquiries, writes listings, follows up leads and keeps sellers updated, with your approval before anything goes out.",
+      "path": "catalog/optional/industry/real-estate",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "real-estate",
+        "brokerage",
+        "property-management",
+        "services"
+      ],
+      "tags": [
+        "real-estate",
+        "property",
+        "leads",
+        "listings",
+        "routines"
+      ],
+      "counts": {
+        "agents": 4,
+        "projects": 1,
+        "tasks": 1,
+        "routines": 3,
+        "localSkills": 3,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "real-estate-lead"
+      ],
+      "agentSlugs": [
+        "lead-coordinator",
+        "listing-writer",
+        "market-analyst",
+        "real-estate-lead"
+      ],
+      "projectSlugs": [
+        "real-estate"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "enquiry-follow-up",
+          "agentSlugs": [
+            "lead-coordinator"
+          ],
+          "resolved": true,
+          "localPath": "skills/enquiry-follow-up/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "listing-writing",
+          "agentSlugs": [
+            "listing-writer",
+            "real-estate-lead"
+          ],
+          "resolved": true,
+          "localPath": "skills/listing-writing/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "real-estate-profile",
+          "agentSlugs": [
+            "lead-coordinator",
+            "listing-writer",
+            "market-analyst",
+            "real-estate-lead"
+          ],
+          "resolved": true,
+          "localPath": "skills/real-estate-profile/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 2368,
+          "sha256": "1e1900134daec8f07d6bf0add1401d9011e6a2e3063f8fba321681231ddbd9f5"
+        },
+        {
+          "path": ".paperclip.yaml",
+          "kind": "extension",
+          "sizeBytes": 652,
+          "sha256": "4b32551bec571414a3b9e8877b1ebfd57fd37efbbef83d53e58cecac1615869f"
+        },
+        {
+          "path": "agents/lead-coordinator/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1259,
+          "sha256": "aaaab539c34b04264bcc5a0b6adb1f3bab24e1cbe9e62a636aa7740e4d9aab8e"
+        },
+        {
+          "path": "agents/listing-writer/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1251,
+          "sha256": "aeced393c51c737370e6f35025faa209aab2268faee6b3e1e9805ff0b76fcaf6"
+        },
+        {
+          "path": "agents/market-analyst/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1252,
+          "sha256": "cf510440e4e435f39f7533087860a838bdeb6c366c0b0a45b079358f2e4fa449"
+        },
+        {
+          "path": "agents/real-estate-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1617,
+          "sha256": "eddee7089222871e11b825a8598310c9100fd7e8ba3148cee5bfc45e3956deb0"
+        },
+        {
+          "path": "projects/real-estate/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 303,
+          "sha256": "2e638a3ccf5466be6bb99d65f72bee36f85035ed57bafc328d7f336e9c312bc6"
+        },
+        {
+          "path": "projects/real-estate/tasks/friday-seller-updates/TASK.md",
+          "kind": "task",
+          "sizeBytes": 295,
+          "sha256": "875e78bb49987800fb2131ee309173d235f8ca58bfee373485550ebb6ebcd1f7"
+        },
+        {
+          "path": "projects/real-estate/tasks/learn-our-business/TASK.md",
+          "kind": "task",
+          "sizeBytes": 313,
+          "sha256": "63130f20a0650a837901b08e5de20c1afa1928f6d9467dc203fe91efd5a110ae"
+        },
+        {
+          "path": "projects/real-estate/tasks/new-enquiry-replies/TASK.md",
+          "kind": "task",
+          "sizeBytes": 306,
+          "sha256": "7543d6df390aa05c7ef84990fb95c33413a45595543d98d2616a07445e4d4eb4"
+        },
+        {
+          "path": "projects/real-estate/tasks/weekly-market-snapshot/TASK.md",
+          "kind": "task",
+          "sizeBytes": 287,
+          "sha256": "730caeffe79b7950dfae1025c53163b855fffc609e24abedc30763643c3547ec"
+        },
+        {
+          "path": "skills/enquiry-follow-up/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 843,
+          "sha256": "fb13a31039fe45f2b59e834d07dbbd89885587857184dc7312860686bef92fd2"
+        },
+        {
+          "path": "skills/listing-writing/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 898,
+          "sha256": "79ba4b4331449b908832377fb76eb2e3cf66ac33d7a6c90ab8da7af01eae839e"
+        },
+        {
+          "path": "skills/real-estate-profile/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 1156,
+          "sha256": "30cf5e9fcb2e8bc876c17b9a84f79dffab9cda05c95d500c508bf50adbde07b8"
+        }
+      ],
+      "trustLevel": "assets",
+      "compatibility": "compatible",
+      "contentHash": "sha256:91c8fff7fa5864600a7d2ff02780b3625f351ce0356ae5c36f2aea2055bed7f1"
+    },
+    {
+      "id": "paperclipai:optional:industry:restaurant",
+      "key": "paperclipai/optional/industry/restaurant",
+      "kind": "optional",
+      "category": "industry",
+      "slug": "restaurant",
+      "name": "Restaurant & Café",
+      "description": "A ready-made restaurant team that answers reviews and booking questions, plans specials and social posts, and keeps an eye on local competition, with your approval before anything goes out.",
+      "path": "catalog/optional/industry/restaurant",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "restaurant",
+        "cafe",
+        "hospitality",
+        "food-and-beverage"
+      ],
+      "tags": [
+        "restaurant",
+        "hospitality",
+        "reviews",
+        "social-media",
+        "routines"
+      ],
+      "counts": {
+        "agents": 4,
+        "projects": 1,
+        "tasks": 1,
+        "routines": 3,
+        "localSkills": 3,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "restaurant-manager"
+      ],
+      "agentSlugs": [
+        "guest-relations",
+        "local-insights",
+        "restaurant-manager",
+        "social-media-lead"
+      ],
+      "projectSlugs": [
+        "restaurant"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "menu-and-specials",
+          "agentSlugs": [
+            "restaurant-manager",
+            "social-media-lead"
+          ],
+          "resolved": true,
+          "localPath": "skills/menu-and-specials/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "restaurant-profile",
+          "agentSlugs": [
+            "guest-relations",
+            "local-insights",
+            "restaurant-manager",
+            "social-media-lead"
+          ],
+          "resolved": true,
+          "localPath": "skills/restaurant-profile/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "review-replies",
+          "agentSlugs": [
+            "guest-relations"
+          ],
+          "resolved": true,
+          "localPath": "skills/review-replies/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 2427,
+          "sha256": "0ba7093867e0471baffcd923c4e9ca0dd8a7c6a723e9a2e210018643547da2d0"
+        },
+        {
+          "path": ".paperclip.yaml",
+          "kind": "extension",
+          "sizeBytes": 656,
+          "sha256": "67a275d8380474dea223c32f3d749dbb1626c257e579dbb822000ad597bbc039"
+        },
+        {
+          "path": "agents/guest-relations/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1196,
+          "sha256": "82a50d6c620f811f66f7e31a8e5272b463a1dcc6e1b0cec0f46567c00e86743a"
+        },
+        {
+          "path": "agents/local-insights/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1181,
+          "sha256": "32fe52705c22b7250cf4651923c0bc9a25777b19dbdf29c19b56c536f7e3d44e"
+        },
+        {
+          "path": "agents/restaurant-manager/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1615,
+          "sha256": "23e3c142d62a461f1b4062908510cc6c9e9f07a18f4271d5c8512a5818752dbb"
+        },
+        {
+          "path": "agents/social-media-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1173,
+          "sha256": "1cfa701e9027a1e337821c96f5a87ac4997023ae90f763649b68dd170cc78fa3"
+        },
+        {
+          "path": "projects/restaurant/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 298,
+          "sha256": "ead72e7c2dfe32493bec4c7ddf91c2db36fdae49e6faadf8512291261ade7f6a"
+        },
+        {
+          "path": "projects/restaurant/tasks/daily-review-replies/TASK.md",
+          "kind": "task",
+          "sizeBytes": 305,
+          "sha256": "f274c03545335d9f7c5f63fee19dd6e229856174d258b7efaf462eca8221ee82"
+        },
+        {
+          "path": "projects/restaurant/tasks/learn-our-business/TASK.md",
+          "kind": "task",
+          "sizeBytes": 313,
+          "sha256": "2a2f5f3dbe6365606e191e752a4cdca73bd19fa6f8de8090a2a0b455460cabe3"
+        },
+        {
+          "path": "projects/restaurant/tasks/local-scene-roundup/TASK.md",
+          "kind": "task",
+          "sizeBytes": 266,
+          "sha256": "7e4e210bd09efb6c2153fd072eddb50cea59951da1a125919f67c03d37cfd68b"
+        },
+        {
+          "path": "projects/restaurant/tasks/weekly-specials-and-posts/TASK.md",
+          "kind": "task",
+          "sizeBytes": 242,
+          "sha256": "69d9d379982006e5278435f8982ce7db39cd68e834f33b67e09d899f86cb62b4"
+        },
+        {
+          "path": "skills/menu-and-specials/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 632,
+          "sha256": "4f6ecd9a8da5899d14f1454439a11ec2dbe6acf48b15e27626a52312e00ba5db"
+        },
+        {
+          "path": "skills/restaurant-profile/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 1151,
+          "sha256": "5dbd5b77753e427670f7b7857e4731d12119e4bcccd502bd32ac0302f638e0bf"
+        },
+        {
+          "path": "skills/review-replies/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 684,
+          "sha256": "74a43184e98afc97c9030a8a87af67f0db38c0eec56ff407ecf519be230916b5"
+        }
+      ],
+      "trustLevel": "assets",
+      "compatibility": "compatible",
+      "contentHash": "sha256:a694bfa06ef6370ea1d662b92a643bf5724b44aedfa4c2d7b47a22f2dcdcb49e"
+    },
+    {
+      "id": "paperclipai:optional:industry:salon-and-spa",
+      "key": "paperclipai/optional/industry/salon-and-spa",
+      "kind": "optional",
+      "category": "industry",
+      "slug": "salon-and-spa",
+      "name": "Salon, Spa & Fitness",
+      "description": "A ready-made team for salons, spas and gyms that drafts booking replies, rebooking and win-back messages, posts and offers, with your approval before anything goes out.",
+      "path": "catalog/optional/industry/salon-and-spa",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "salon",
+        "spa",
+        "fitness",
+        "wellness",
+        "services"
+      ],
+      "tags": [
+        "beauty",
+        "wellness",
+        "fitness",
+        "bookings",
+        "routines"
+      ],
+      "counts": {
+        "agents": 4,
+        "projects": 1,
+        "tasks": 1,
+        "routines": 3,
+        "localSkills": 2,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "studio-manager"
+      ],
+      "agentSlugs": [
+        "booking-coordinator",
+        "client-care",
+        "social-media-creator",
+        "studio-manager"
+      ],
+      "projectSlugs": [
+        "salon-and-spa"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "client-messages",
+          "agentSlugs": [
+            "booking-coordinator",
+            "client-care",
+            "studio-manager"
+          ],
+          "resolved": true,
+          "localPath": "skills/client-messages/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "salon-and-spa-profile",
+          "agentSlugs": [
+            "booking-coordinator",
+            "client-care",
+            "social-media-creator",
+            "studio-manager"
+          ],
+          "resolved": true,
+          "localPath": "skills/salon-and-spa-profile/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 2300,
+          "sha256": "561cd3a6ae8bd4f061baa54d1bb6c24bc8f71e407f4cf8f2aca0ab6b7c116f67"
+        },
+        {
+          "path": ".paperclip.yaml",
+          "kind": "extension",
+          "sizeBytes": 631,
+          "sha256": "605e0d8bb9ac2e0a9d92cde2b448c5fde3065e9941148d332a4340d434d81868"
+        },
+        {
+          "path": "agents/booking-coordinator/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1052,
+          "sha256": "d4598a523d860be4d6da6a5c8baf08f666adf77fcd564ecac19ee6b82e3a82e0"
+        },
+        {
+          "path": "agents/client-care/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1081,
+          "sha256": "388feaf7be911949ddaa5b8e671beeed2316c0d9c02aa805f870e177bac98059"
+        },
+        {
+          "path": "agents/social-media-creator/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1021,
+          "sha256": "c3e6287901973dacf93b5a281b4c19c6f643ff8f100847848abc4929329eb93c"
+        },
+        {
+          "path": "agents/studio-manager/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1459,
+          "sha256": "6266858bd45dbd06c6252438a40823d40554f47a5de391695c1fd14731f7aafc"
+        },
+        {
+          "path": "projects/salon-and-spa/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 307,
+          "sha256": "b0bb104349c64cd63b9059999e159546f4906fb048629890e076e25b2b769b64"
+        },
+        {
+          "path": "projects/salon-and-spa/tasks/client-win-back/TASK.md",
+          "kind": "task",
+          "sizeBytes": 258,
+          "sha256": "e32869266492609abb1f5acf7ca976ffeeedc29f5b2503945b0adc31bf0a1f84"
+        },
+        {
+          "path": "projects/salon-and-spa/tasks/fill-the-week/TASK.md",
+          "kind": "task",
+          "sizeBytes": 242,
+          "sha256": "1ac2efc2e30c70171997029c45276e2533d8b43cb67d1de44ff60f59472e07ce"
+        },
+        {
+          "path": "projects/salon-and-spa/tasks/learn-our-business/TASK.md",
+          "kind": "task",
+          "sizeBytes": 315,
+          "sha256": "752b193fe9f1db9d01134a2800a0b39bd5f7e110f35f5ad03abd9eb69e41dd38"
+        },
+        {
+          "path": "projects/salon-and-spa/tasks/weekly-posts/TASK.md",
+          "kind": "task",
+          "sizeBytes": 230,
+          "sha256": "f8ee547ca3605a336d0ffa6c1b6110126426e437ed8a1056b39787aab1a60e3f"
+        },
+        {
+          "path": "skills/client-messages/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 825,
+          "sha256": "9ac00fc3d7620a1861117946fc9a748bad9c476432378310c86ad70570257222"
+        },
+        {
+          "path": "skills/salon-and-spa-profile/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 1122,
+          "sha256": "c77930fc9811d5d108290772587ec392debada8c08da5ec464085ae7b4f0f05e"
+        }
+      ],
+      "trustLevel": "assets",
+      "compatibility": "compatible",
+      "contentHash": "sha256:53d974053fd8cf540ea031c1daa77468cc0754bf8cee43f7aea885e30da81c05"
     },
     {
       "id": "paperclipai:optional:marketing:sales-marketing",

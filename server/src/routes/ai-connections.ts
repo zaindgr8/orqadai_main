@@ -28,11 +28,13 @@ import {
   type AiConnectionBinding,
   type AiConnectionList,
   aiConnectionPoolConfigSchema,
+  companyAiKeysUpdateSchema,
 } from "@paperclipai/shared";
 import { assertBoard, assertBoardOrAgent, assertCompanyAccess, getActorInfo } from "./authz.js";
 import { forbidden, notFound, unprocessable } from "../errors.js";
 import { accessService } from "../services/access.js";
 import { logActivity } from "../services/activity-log.js";
+import { companyAiKeysService } from "../services/company-ai-keys.js";
 import { logger } from "../middleware/logger.js";
 import { releaseProviderLimitWaits } from "../services/heartbeat/provider-limit-wait.js";
 import { aiConnectionRouterService } from "../services/ai-connection-router.js";
@@ -161,6 +163,37 @@ export function aiConnectionRoutes(db: Db, options: Parameters<typeof supportsLo
   const service = aiConnectionService(db);
   const localLogin = localAiLoginService(db);
   const pools = aiConnectionRouterService(db);
+  // The company's main and backup AI keys (see company-ai-keys service).
+  router.get("/companies/:companyId/ai-keys", async (req, res) => {
+    const companyId = req.params.companyId as string;
+    assertBoardOrAgent(req); assertCompanyAccess(req, companyId);
+    res.setHeader("Cache-Control", "no-store");
+    res.json(await companyAiKeysService(db).get(companyId));
+  });
+  router.put("/companies/:companyId/ai-keys", validate(companyAiKeysUpdateSchema), async (req, res) => {
+    const companyId = req.params.companyId as string;
+    assertBoard(req); assertCompanyAccess(req, companyId);
+    if (!(await canManageAiConnections(db, req, companyId))) throw forbidden("Manage connections permission is required");
+    const userId = getActorInfo(req).actorId;
+    const keys = await companyAiKeysService(db).save(companyId, userId, req.body);
+    await logActivity(db, {
+      companyId, ...connectionRequestActor(req),
+      action: "ai_keys.updated", entityType: "company", entityId: companyId,
+      details: { main: keys.main, backup: keys.backup, allowedForAllAgents: true },
+    });
+    res.json(keys);
+  });
+  router.post("/companies/:companyId/ai-keys/retry-main", async (req, res) => {
+    const companyId = req.params.companyId as string;
+    assertBoard(req); assertCompanyAccess(req, companyId);
+    if (!(await canManageAiConnections(db, req, companyId))) throw forbidden("Manage connections permission is required");
+    const keys = await companyAiKeysService(db).retryMain(companyId, getActorInfo(req).actorId);
+    await logActivity(db, {
+      companyId, ...connectionRequestActor(req),
+      action: "ai_keys.main_retried", entityType: "company", entityId: companyId,
+    });
+    res.json(keys);
+  });
   router.get("/companies/:companyId/ai-connection-pools", managementGuard("connections:read", "GET /companies/:companyId/ai-connection-pools", { personal: true }), async (req, res) => {
     const companyId = req.params.companyId as string;
     assertBoardOrAgent(req); assertCompanyAccess(req, companyId);

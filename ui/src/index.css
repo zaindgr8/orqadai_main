@@ -6010,7 +6010,8 @@ html:has(.design-proposal-theme) .agent-markdown-name-field [data-slot="input"],
 }
 
 :root:not(.dark),
-.orqad-landing {
+.orqad-landing,
+.orqad-waitlist {
   --radius: 0.75rem;
   --background: var(--orqad-cream);
   --foreground: var(--orqad-ink);
@@ -6141,6 +6142,10 @@ html.dark .coordinator-workspace {
 
 /* Landing page */
 .orqad-landing { color-scheme: light; height: 100dvh; overflow-y: auto; scroll-behavior: smooth; background: var(--background); color: var(--foreground); font-family: var(--font-sans); overflow-x: clip; }
+.orqad-waitlist { color-scheme: light; color: var(--foreground); font-family: var(--font-sans); width: calc(100% - var(--spacing) * 8); gap: calc(var(--spacing) * 5); border-radius: calc(var(--radius) * 1.8); padding: calc(var(--spacing) * 10) calc(var(--spacing) * 8) calc(var(--spacing) * 8); }
+.orqad-waitlist-faces { display: flex; justify-content: center; }
+.orqad-waitlist-faces > * + * { margin-inline-start: calc(var(--spacing) * -2); }
+.orqad-waitlist-title { font-size: var(--text-3xl); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; text-align: center; text-wrap: balance; }
 .orqad-band { padding: calc(var(--spacing) * 18) max(5vw, calc(var(--spacing) * 4)); }
 .orqad-band-soft { background: color-mix(in oklab, var(--accent) 55%, var(--background)); }
 .orqad-wrap { max-width: 76rem; margin-inline: auto; }

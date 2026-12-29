@@ -33,7 +33,7 @@ import { localAgentProcessBoundary, type LocalAgentProcessBoundary } from "./loc
 import { resolveRequestRunIdentity } from "../services/run-identity.js";
 import { boardAuthService } from "../services/board-auth.js";
 import { preparedStatement } from "../services/prepared-statements.js";
-import { retryIdempotentDatabaseOperation } from "../database-retry.js";
+import { isDbConnectionLimitError, retryIdempotentDatabaseOperation } from "../database-retry.js";
 import { beginIdleTrackedWork } from "../services/task-admission.js";
 import { notifyChatCompanyAuthorityChange } from "../services/chat-run-milestone-notifications.js";
 
@@ -46,7 +46,7 @@ import { syncCloudTenantWrites } from "./cloud-tenant-sync.js";
 import { resolveOwnerInstanceAdmin } from "../services/cloud-tenant-authority.js";
 import { ensureHumanRoleDefaultGrants } from "../services/principal-access-compatibility.js";
 import { grantsForHumanRole, normalizeHumanRole } from "../services/company-member-roles.js";
-import { forbidden, unauthorized, unprocessable } from "../errors.js";
+import { forbidden, HttpError, unauthorized, unprocessable } from "../errors.js";
 
 export { isCloudManagedInstance } from "../services/cloud-instance.js";
 import { cloudTenantPrimaryCompanyId, isCloudManagedInstance } from "../services/cloud-instance.js";
@@ -272,6 +272,12 @@ const publicRoutineWebhookPath = /^\/api\/routine-triggers\/public\/[a-f0-9]{24}
 
 const publicMcpGatewayProtocolPath = /^\/mcp\/gateways\/gw_[a-f0-9]{32}\/?$/i;
 
+/** Better Auth hides a failed database read behind this code and drops the cause. */
+function isFailedSessionLookup(err: unknown): boolean {
+  const error = err as { statusCode?: unknown; body?: { code?: unknown } } | null;
+  return error?.statusCode === 500 && error.body?.code === "FAILED_TO_GET_SESSION";
+}
+
 export function actorMiddleware(db: Db, opts: ActorMiddlewareOptions): RequestHandler {
   const boardAuth = boardAuthService(db);
   const localBoundary = opts.deploymentMode === "local_trusted"
@@ -335,6 +341,11 @@ export function actorMiddleware(db: Db, opts: ActorMiddlewareOptions): RequestHa
             { err, method: req.method, url: req.originalUrl },
             "Failed to resolve auth session from request headers",
           );
+          // "Too busy to check" must not read as "signed out".
+          if (isDbConnectionLimitError(err) || isFailedSessionLookup(err)) {
+            next(new HttpError(503, "Orqad is busy. Try again in a moment.", { code: "database_busy" }));
+            return;
+          }
         }
         if (session?.user?.id && session.session?.id) {
           const userId = session.user.id;

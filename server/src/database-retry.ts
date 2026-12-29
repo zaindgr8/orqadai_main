@@ -15,7 +15,19 @@ function hasDbConnectionErrorCode(error: unknown, matches: (code: string) => boo
 }
 
 export function isTransientDbConnectionError(error: unknown): boolean {
-  return hasDbConnectionErrorCode(error, (code) => transientDbConnectionCodes.has(code));
+  return hasDbConnectionErrorCode(error, (code) => transientDbConnectionCodes.has(code)) || isDbConnectionLimitError(error);
+}
+
+/**
+ * The database or its pooler refused a new connection because every slot is in
+ * use: Supabase's pooler says `EMAXCONN...`, Postgres itself uses 53300. The
+ * statement never ran, and a slot frees up when another connection closes.
+ */
+export function isDbConnectionLimitError(error: unknown): boolean {
+  for (let current: unknown = error; current instanceof Error; current = current.cause) {
+    if ((current as { code?: unknown }).code === "53300" || /\bEMAXCONN/.test(current.message)) return true;
+  }
+  return false;
 }
 
 /**

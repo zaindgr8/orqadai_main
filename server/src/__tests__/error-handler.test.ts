@@ -52,6 +52,15 @@ describe("errorHandler", () => {
     telemetryMocks.trackErrorHandlerCrash.mockReset();
   });
 
+  it("asks clients to retry when every database connection is taken", () => {
+    const res = makeRes();
+    (res as unknown as { set: unknown }).set = vi.fn();
+    const refused = Object.assign(new Error("(EMAXCONNSESSION) max clients reached in session mode"), { code: "XX000" });
+    errorHandler(new Error("Failed query", { cause: refused }), makeReq(), res, vi.fn());
+    expect(res.status).toHaveBeenCalledWith(503);
+    expect(res.json).toHaveBeenCalledWith({ error: "Orqad is busy. Try again in a moment.", code: "database_busy" });
+  });
+
   it("passes only authenticated run identity to Sentry for a run-related server error", () => {
     const req = makeReq();
     req.actor = { type: "agent", runId: "run", companyId: "company", agentId: "agent" };

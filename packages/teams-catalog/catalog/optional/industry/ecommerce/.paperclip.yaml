@@ -1,0 +1,30 @@
+schema: paperclip/v1
+schemaVersion: 7
+tasks:
+  learn-our-business:
+    status: backlog
+routines:
+  support-inbox-drafts:
+    status: paused
+    triggers:
+      - kind: schedule
+        label: Weekdays
+        enabled: true
+        cronExpression: "0 8 * * 1-5"
+        timezone: UTC
+  stock-and-reviews-check:
+    status: paused
+    triggers:
+      - kind: schedule
+        label: Weekdays
+        enabled: true
+        cronExpression: "0 10 * * 1-5"
+        timezone: UTC
+  weekly-promotion-plan:
+    status: paused
+    triggers:
+      - kind: schedule
+        label: Mondays
+        enabled: true
+        cronExpression: "0 9 * * 1"
+        timezone: UTC

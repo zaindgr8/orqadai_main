@@ -312,3 +312,31 @@ export function aiSubscriptionNeedsIsolatedLogin(config: Record<string, unknown>
     (["openai", "xai", "google"].includes(metadata.data.provider)) &&
     config?.aiIsolatedSubscription !== true;
 }
+
+/** One of a company's shared AI keys, named by its connection and grant. */
+export const companyAiKeyRefSchema = z.object({
+  connectionId: z.string().uuid(),
+  grantId: z.string().uuid(),
+}).strict();
+export type CompanyAiKeyRef = z.infer<typeof companyAiKeyRefSchema>;
+
+/** Sets the company's main key and optional backup key; null clears one. */
+export const companyAiKeysUpdateSchema = z.object({
+  main: companyAiKeyRefSchema.nullable(),
+  backup: companyAiKeyRefSchema.nullable(),
+}).strict().refine(
+  (value) => !value.main || !value.backup || value.main.grantId !== value.backup.grantId,
+  { message: "Choose a different key for the backup", path: ["backup"] },
+);
+export type CompanyAiKeysUpdate = z.infer<typeof companyAiKeysUpdateSchema>;
+
+/** Provider failures on the main key that move runs to the backup key. */
+export const COMPANY_AI_KEY_FAILOVER_CATEGORIES = ["authentication", "permission", "quota_exhausted", "rate_limit"] as const;
+
+export interface CompanyAiKeys {
+  main: CompanyAiKeyRef | null;
+  backup: CompanyAiKeyRef | null;
+  /** Set while recent runs show the main key failing and the backup is in use. */
+  mainFailing: { category: string; since: string; retryAt: string } | null;
+  updatedAt: string | null;
+}

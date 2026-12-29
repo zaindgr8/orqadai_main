@@ -1,6 +1,7 @@
 import { HOST_EXECUTION_DENIED_CODE, HOST_RUN_DENIED_MESSAGE, mayRunOnHost } from "./host-execution-policy.js";
 import { registerHeldPreparationResumer } from "./interrupted-preparation-hold-settlement.js";
 import { antigravitySwarmQuotaScope } from "./antigravity-swarm.js";
+import { companyAiKeysService } from "./company-ai-keys.js";
 import { registerCompletedTurnCleanupResumer } from "./native-runtime/completed-turn-cleanup-hold-settlement.js";
 import { endStorageOutageWaitOn, reportStorageOutageWaitsTo, runInOwnStorageScope } from "../storage/storage-unavailable.js";
 import { createStorageWaitNotice } from "./heartbeat/storage-wait-notice.js";
@@ -1990,6 +1991,7 @@ export function heartbeatService(
       });
     },
     // A recorded, unfulfilled /swarm draws on the Antigravity CLI's own quota.
+    backupKeyCovers: (agent) => companyAiKeysService(db).coversWithBackup(agent.companyId, parseObject(agent.runtimeConfig).aiConnection),
     providerQuotaScope: async (agent, run) => {
       const issueId = readNonEmptyString(parseObject(run.contextSnapshot).issueId);
       return issueId ? antigravitySwarmQuotaScope(db, { companyId: run.companyId, issueId, runId: run.id, agent, context: run.contextSnapshot }) : null;
@@ -2864,6 +2866,24 @@ export function heartbeatService(
             return;
           }
           throw new ConfigurationIncompleteFailure(error instanceof Error ? error.message : "Configure this connection pool", { configurationIncomplete: { reason: "ai_connection_unavailable", companyId: agent.companyId, agentId: agent.id, responsibleUserId, actionUrl: `/agents/${agent.id}/runtime`, fingerprint: `ai-router:${requestedAiBinding.connectionId}` } });
+        }
+      }
+      // While the company's main key is failing, runs on it use the backup key.
+      // A resumed native run keeps the account it started with.
+      if (aiBinding && aiBinding.mode === "shared" && !runOptions.nativeLeaseOwner) {
+        const fallback = await companyAiKeysService(db).runBinding({
+          companyId: agent.companyId, agentId: agent.id, userId: responsibleUserId, adapterType: agent.adapterType, binding: aiBinding, config,
+        }).catch((err: unknown) => {
+          logger.warn({ err, runId: run.id }, "backup AI key check failed; keeping the main key");
+          return null;
+        });
+        if (fallback && "binding" in fallback) {
+          aiBinding = fallback.binding;
+          const keyFallback = { from: "main", to: "backup", category: fallback.failure.category, retryMainAt: fallback.failure.retryAt };
+          context.aiKeyFallback = keyFallback;
+          await appendRunEvent(run, { eventType: "lifecycle", stream: "system", level: "warn", message: `The main AI key is failing (${fallback.failure.category.replace(/_/g, " ")}). Using the backup key until ${fallback.failure.retryAt}.`, payload: keyFallback });
+        } else if (fallback && "skipped" in fallback) {
+          await appendRunEvent(run, { eventType: "lifecycle", stream: "system", level: "warn", message: `The main AI key is failing, but this agent cannot use the backup key: ${fallback.skipped}`, payload: {} });
         }
       }
       if (isConversation(issueContext)) {

@@ -1,8 +1,10 @@
 import { useEffect, type ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { authApi } from "@/api/auth";
-import { queryKeys } from "@/lib/queryKeys";
-import { Link, useLocation } from "@/lib/router";
+import { useLandingVisitor, useWaitlistPolling } from "@/hooks/useLandingVisitor";
+import { useSignOut } from "@/hooks/useSignOut";
+import { Link, Navigate, useLocation, useNavigate } from "@/lib/router";
+import { cn } from "@/lib/utils";
+import { WAITLIST_PARAM } from "@/lib/waitlist";
+import { WaitlistDialog } from "../components/WaitlistDialog";
 import { ORQAD_REPO_URL } from "./LandingSections";
 import { OrqadLogo, OrqadMark } from "../components/OrqadMark";
 import { useSuppressConnectionBanner } from "../components/ConnectionStatusBanner";
@@ -28,25 +30,14 @@ export function orqadSignUpPath(next: string = ORQAD_APP_HOME_PATH): string {
   return `/auth?mode=sign_up&next=${encodeURIComponent(next)}`;
 }
 
-/**
- * Whether this visitor is signed in. The separately hosted site cannot see the
- * app's session, so there everyone counts as signed out; the app's sign-in page
- * sends people who already have a session straight on.
- */
-function useSignedIn(): boolean {
-  const { data } = useQuery({
-    queryKey: queryKeys.auth.session,
-    queryFn: () => authApi.getSession(),
-    enabled: orqadAppHref() === null,
-    retry: false,
-  });
-  return !!data;
-}
-
-/** Opens the app for people who are signed in, and the sign-up form for everyone else. */
+/** Opens the app for approved people, the waitlist notice for waiting ones, and sign-up for everyone else. */
 export function AppLink({ to = ORQAD_APP_HOME_PATH, ...rest }: { className?: string; to?: string; children: ReactNode }) {
-  const signedIn = useSignedIn();
-  return <AppPathLink to={signedIn ? to : orqadSignUpPath(to)} {...rest} />;
+  const visitor = useLandingVisitor(orqadAppHref() === null);
+  const { pathname } = useLocation();
+  const target = visitor === "approved" ? to
+    : visitor === "waiting" ? `${pathname}?${WAITLIST_PARAM}=1`
+    : orqadSignUpPath(to);
+  return <AppPathLink to={target} {...rest} />;
 }
 
 function AppPathLink({ className, to, children }: { className?: string; to: string; children: ReactNode }) {
@@ -59,8 +50,13 @@ export const SALES_MARKETING_PATH = "/solutions/sales-marketing";
 
 /** Header, footer and motion shared by every public page. */
 export function LandingShell({ title, children }: { title: string; children: ReactNode }) {
-  const { pathname, hash } = useLocation();
-  const signedIn = useSignedIn();
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
+  const visitor = useLandingVisitor(orqadAppHref() === null);
+  useWaitlistPolling(visitor === "waiting");
+  const signOut = useSignOut({ onSignedOut: () => navigate(pathname, { replace: true }) });
+  const waitlistOpen = new URLSearchParams(search).has(WAITLIST_PARAM);
+  const cta = visitor === "approved" ? "Open dashboard" : visitor === "waiting" ? "On the waitlist" : "Join waitlist";
   // On the home page the menu jumps; elsewhere it goes home first.
   const base = pathname === "/" ? "" : "/";
 
@@ -101,6 +97,9 @@ export function LandingShell({ title, children }: { title: string; children: Rea
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash]);
 
+  // Approved while the waitlist notice was open: carry straight on into the app.
+  if (waitlistOpen && visitor === "approved") return <Navigate to={ORQAD_APP_HOME_PATH} replace />;
+
   return (
     <div className="orqad-landing">
       <header className="orqad-band orqad-nav">
@@ -114,10 +113,13 @@ export function LandingShell({ title, children }: { title: string; children: Rea
             <Link to={SALES_MARKETING_PATH} className="orqad-nav-link max-md:hidden">Sales &amp; marketing</Link>
             <a href={`${base}#costs`} className="orqad-nav-link max-md:hidden">Costs</a>
             <a href={`${base}#questions`} className="orqad-nav-link max-md:hidden">Questions</a>
-            {!signedIn && <AppPathLink to="/auth" className="orqad-nav-link whitespace-nowrap">Sign in</AppPathLink>}
-            <AppLink className="orqad-button orqad-button-primary">
-              {signedIn ? "Open dashboard" : "Join waitlist"}
-            </AppLink>
+            {/* Holds its place, unseen, until we know who this is, so the buttons never swap. */}
+            <span className={cn("contents", visitor === "checking" && "[&>*]:invisible")}>
+              {visitor === "waiting"
+                ? <button type="button" className="orqad-nav-link whitespace-nowrap max-sm:hidden" onClick={() => signOut.mutate()} disabled={signOut.isPending}>Sign out</button>
+                : visitor !== "approved" && <AppPathLink to="/auth" className="orqad-nav-link whitespace-nowrap">Sign in</AppPathLink>}
+              <AppLink className="orqad-button orqad-button-primary">{cta}</AppLink>
+            </span>
           </nav>
         </div>
       </header>
@@ -133,7 +135,7 @@ export function LandingShell({ title, children }: { title: string; children: Rea
             </p>
           </div>
           <div className="flex flex-col items-start gap-3 text-sm">
-            <AppLink className="font-semibold text-primary">{signedIn ? "Open dashboard" : "Join waitlist"}</AppLink>
+            <AppLink className="font-semibold text-primary">{cta}</AppLink>
             <Link to={SALES_MARKETING_PATH} className="font-semibold text-primary">Sales &amp; marketing team</Link>
             <a href={ORQAD_REPO_URL} className="font-semibold text-primary">Code on GitHub</a>
             <span className="flex items-center gap-2 text-muted-foreground">
@@ -142,6 +144,14 @@ export function LandingShell({ title, children }: { title: string; children: Rea
           </div>
         </div>
       </footer>
+
+      {waitlistOpen && visitor === "waiting" && (
+        <WaitlistDialog
+          onClose={() => navigate(pathname, { replace: true })}
+          onSignOut={() => signOut.mutate()}
+          signingOut={signOut.isPending}
+        />
+      )}
     </div>
   );
 }
